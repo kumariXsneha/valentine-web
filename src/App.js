@@ -1,25 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import NamePage from "./Components/NamePage";
+import QuestionPage from "./Components/QuestionPage";
+import AreYouSurePage from "./Components/AreYouSurePage";
+import HeartbreakPage from "./Components/HeartBreakPage";
+import LastChancePage from "./Components/LastChancePage";
+import YesCelebrationPage from "./Components/YesCelebrationPage";
+import NoPage from "./Components/NoPage";
 
-function App() {
+
+export default function App() {
+  const [step, setStep] = useState(1);
+  const [name, setName] = useState("");
+  const [noCount, setNoCount] = useState(0);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    <>
+      {step === 1 && <NamePage setName={setName} setStep={setStep} />}
 
-export default App;
+      {step === 2 && (
+        <QuestionPage
+          name={name}
+          setStep={setStep}
+          noCount={noCount}
+          setNoCount={setNoCount}
+        />
+      )}
+
+      {step === 3 && <AreYouSurePage name={name} setStep={setStep} noCount={noCount} setNoCount={setNoCount} />}
+
+      {step === 4 && <LastChancePage name={name} setStep={setStep} />}
+
+{step === 5 && <HeartbreakPage name={name} setStep={setStep} />}
+
+      {step === 6 && <YesCelebrationPage name={name} />}
+
+      {step === 7 && <NoPage />}
+    </>
+  );
+  
+}
