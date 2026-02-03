@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/valentine-web/static/css/main.1615061c.css",
+    "main.js": "/valentine-web/static/js/main.eeb910a5.js",
+    "index.html": "/valentine-web/index.html",
+    "main.1615061c.css.map": "/valentine-web/static/css/main.1615061c.css.map",
+    "main.eeb910a5.js.map": "/valentine-web/static/js/main.eeb910a5.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.1615061c.css",
+    "static/js/main.eeb910a5.js"
+  ]
+}
